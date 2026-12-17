@@ -1,0 +1,55 @@
+# Secrets
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+*.pem
+*.key
+# Python environments and caches
+myenv/
+venv/
+.venv/
+env/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.cache/
+.coverage
+htmlcov/
+*.egg-info/
+build/
+dist/
+# Local IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+# Runtime state and sensitive records
+/database/
+*.sqlite
+*.sqlite3
+*.db
+*.sqlite-*
+*.sqlite3-*
+*.db-*
+*.log
+/artifacts/llm_cache*.json
+/processed_data/
+/data/*.csv
+/data/*.xlsx
+/data/*.json
+/data/tariff_orders/
+/output/*
+!/output/operating_rule.json
+!/output/baseline_scores.json
+!/output/complaint_scores.json
+!/output/cross_validation.csv
+!/output/feature_lift.json
+# Local archives / backups
+*.zip
+*.bak
+*.backup
+# Keep reviewed model artifacts, screenshots and Streamlit theme.
+# Explicitly review model files and any approved demo datasets before committing.

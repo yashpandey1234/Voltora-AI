@@ -1,0 +1,85 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>metermind - Swagger UI (preview)</title>
+<style>
+body{font-family:Arial,Helvetica,sans-serif;margin:0;background:#fafafa;color:#3b4151}
+.top{background:#1b1b1b;color:#fff;padding:12px 30px;font-size:20px;font-weight:bold}
+.top span{color:#89bf04}
+.wrap{max-width:1100px;margin:0 auto;padding:20px 30px}
+h1{font-size:34px;margin:10px 0 0}.ver{display:inline-block;background:#7d8492;color:#fff;font-size:12px;border-radius:50px;padding:2px 8px;margin-left:8px;vertical-align:middle}
+.oas{background:#89bf04}.url{color:#4990e2;font-size:14px;margin:6px 0 20px}
+.note{background:#fff8e1;border:1px solid #f9a825;padding:10px 14px;border-radius:4px;font-size:13px;margin-bottom:20px}
+.auth{float:right;border:2px solid #49cc90;color:#49cc90;background:#fff;padding:8px 22px;border-radius:4px;font-weight:bold;cursor:pointer}
+.tag{font-size:24px;font-weight:bold;border-bottom:1px solid #d8dde7;padding:14px 0 8px;margin-top:20px}
+details{border-radius:4px;margin:8px 0;border:1px solid}
+summary{display:flex;align-items:center;padding:6px;cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+.m{min-width:80px;text-align:center;color:#fff;font-weight:bold;border-radius:3px;padding:6px 0;font-size:14px}
+.p{font-family:monospace;font-weight:bold;font-size:16px;margin:0 10px}.d{font-size:13px;color:#3b4151}
+.lock{margin-left:auto;font-size:15px;opacity:.6}
+.body{background:#fff;padding:12px 18px;font-size:13px;border-top:1px solid #ddd}
+.body h4{margin:10px 0 6px;font-size:14px}
+table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid #eee;padding:6px;text-align:left;vertical-align:top}
+pre{background:#333;color:#fff;padding:10px;border-radius:4px;font-size:12px;overflow:auto}
+.try{border:2px solid #555;background:#fff;border-radius:4px;padding:4px 16px;font-weight:bold;float:right}
+.get{border-color:#61affe;background:#ebf3fb}.get .m{background:#61affe}
+.post{border-color:#49cc90;background:#e8f6f0}.post .m{background:#49cc90}
+.put{border-color:#fca130;background:#fbf1e6}.put .m{background:#fca130}
+.delete{border-color:#f93e3e;background:#fae7e7}.delete .m{background:#f93e3e}
+.patch{border-color:#50e3c2;background:#e9faf6}.patch .m{background:#50e3c2}
+.c{font-weight:bold}
+</style></head><body>
+<div class="top">{&hellip;} <span>Swagger</span> &nbsp;<small style="font-weight:normal;color:#ccc">supported by SMARTBEAR</small></div>
+<div class="wrap">
+<button class="auth">Authorize 🔓</button>
+<h1>metermind <span class="ver">0.1.0</span><span class="ver oas">OAS 3.1</span></h1>
+<div class="url">/openapi.json</div>
+<div class="note"><b>Preview only.</b> This is a static mock-up of what <code>http://127.0.0.1:8000/docs</code> shows when you run <code>application_factory.py</code>. The routes, prefixes, tags and status codes come from your project; the version number, exact path parameter names and the example bodies are illustrative. To see the real, clickable page, run the file and open <code>/docs</code>. 🔒 = needs a token (click <b>Authorize</b> after logging in).</div>
+
+<div class="tag">health</div>
+<details class="get"><summary><span class="m">GET</span><span class="p">/api/v1/health</span><span class="d">Health Route</span></summary>
+<div class="body"><button class="try">Try it out</button><h4>Parameters</h4>No parameters
+<h4>Responses</h4><table><tr><th>Code</th><th>Description</th></tr><tr><td class="c">200</td><td>Successful Response<pre>{
+  "service": "metermind",
+  "status": "up"
+}</pre></td></tr></table></div></details>
+
+<div class="tag">readings</div>
+<details class="post"><summary><span class="m">POST</span><span class="p">/api/v1/readings</span><span class="d">Submit a reading (priced by the billing engine)</span></summary>
+<div class="body"><button class="try">Try it out</button><h4>Request body</h4>ReadingSubmission (Pydantic; validators on account number, meter serial, billing period)
+<h4>Responses</h4><table><tr><th>Code</th><th>Description</th></tr>
+<tr><td class="c">201</td><td>Created &mdash; e.g. RDG40000001: units 467.0, net_bill_inr 2854.48, is_billable true</td></tr>
+<tr><td class="c">422</td><td>Validation Error / reading that can't be true (not stored)</td></tr></table></div></details>
+<details class="get"><summary><span class="m">GET</span><span class="p">/api/v1/readings</span><span class="d">List readings (paged)</span><span class="lock">🔒</span></summary>
+<div class="body"><h4>Parameters</h4><table><tr><td>page</td><td>query</td></tr><tr><td>page_size</td><td>query, 1&ndash;200</td></tr><tr><td>category</td><td>query, optional</td></tr><tr><td>read_type</td><td>query, optional</td></tr></table>
+<h4>Responses</h4><table><tr><td class="c">200</td><td>PagedReadings (total counts every match)</td></tr><tr><td class="c">401</td><td>Not signed in</td></tr><tr><td class="c">422</td><td>e.g. page_size=10000</td></tr></table></div></details>
+<details class="get"><summary><span class="m">GET</span><span class="p">/api/v1/readings/{reading_id}</span><span class="d">Get one reading</span></summary>
+<div class="body"><table><tr><td class="c">200</td><td>ReadingReply</td></tr><tr><td class="c">404</td><td>Not found (e.g. RDG00000000)</td></tr></table></div></details>
+<details class="put"><summary><span class="m">PUT</span><span class="p">/api/v1/readings/{reading_id}</span><span class="d">Replace a reading</span></summary>
+<div class="body"><table><tr><td class="c">200</td><td>Replaced</td></tr><tr><td class="c">404</td><td>Not there</td></tr><tr><td class="c">422</td><td>Bad body</td></tr></table></div></details>
+<details class="delete"><summary><span class="m">DELETE</span><span class="p">/api/v1/readings/{reading_id}</span><span class="d">Remove a reading</span></summary>
+<div class="body"><table><tr><td class="c">204</td><td>Deleted</td></tr><tr><td class="c">404</td><td>Already gone</td></tr></table></div></details>
+<details class="patch"><summary><span class="m">PATCH</span><span class="p">/api/v1/readings/{reading_id}/status</span><span class="d">Move a case along the ladder (inspector only)</span><span class="lock">🔒</span></summary>
+<div class="body">raised → assigned → inspected → regularised / billed_back / closed_no_fault (every move written to the audit trail)
+<table><tr><td class="c">200</td><td>Moved</td></tr><tr><td class="c">401</td><td>Who are you?</td></tr><tr><td class="c">403</td><td>Not an inspector</td></tr><tr><td class="c">409</td><td>Ladder forbids this move</td></tr></table></div></details>
+
+<div class="tag">accounts</div>
+<details class="post"><summary><span class="m">POST</span><span class="p">/api/v1/accounts</span><span class="d">Sign up</span></summary>
+<div class="body"><table><tr><td class="c">201</td><td>Account created (no password or hash in the reply)</td></tr><tr><td class="c">409</td><td>Account already exists</td></tr></table></div></details>
+<details class="post"><summary><span class="m">POST</span><span class="p">/api/v1/accounts/login</span><span class="d">Sign in &rarr; JWT token</span></summary>
+<div class="body"><table><tr><td class="c">200</td><td>TokenReply (paste the token into Authorize)</td></tr><tr><td class="c">401</td><td>Unknown account or wrong password (same answer for both)</td></tr></table></div></details>
+
+<div class="tag">screening</div>
+<details class="post"><summary><span class="m">POST</span><span class="p">/api/v1/screening</span><span class="d">Classify a reading with the champion model</span><span class="lock">🔒</span></summary>
+<div class="body"><h4>Request body</h4>ScreeningRequest (ReadingSubmission + model fields)
+<table><tr><td class="c">200</td><td>e.g. class meter_fault, confidence 0.5374, goes to queue_metering.csv</td></tr><tr><td class="c">401</td><td>Not signed in</td></tr><tr><td class="c">422</td><td>Bad body</td></tr><tr><td class="c">503</td><td>Champion model not available (not ready)</td></tr></table></div></details>
+
+<div class="tag">assistant</div>
+<details class="post"><summary><span class="m">POST</span><span class="p">/api/v1/assistant/questions</span><span class="d">Ask the assistant (7-node LangGraph)</span><span class="lock">🔒</span></summary>
+<div class="body">triage → plan → tools → draft → critique → gate → respond. A held run returns the held reply and waits for an inspector.
+<table><tr><td class="c">200</td><td>Assistant outcome (8 fields)</td></tr><tr><td class="c">401</td><td>Not signed in</td></tr><tr><td class="c">422</td><td>Bad body</td></tr><tr><td class="c">503</td><td>Language model unreachable</td></tr></table></div></details>
+<details class="post"><summary><span class="m">POST</span><span class="p">/api/v1/assistant/threads/{thread_id}/release</span><span class="d">Release a held run (inspector only)</span><span class="lock">🔒</span></summary>
+<div class="body">Continues the saved run from where it stopped &mdash; never re-asks.
+<table><tr><td class="c">200</td><td>Run continued to respond</td></tr><tr><td class="c">401</td><td>Not signed in</td></tr><tr><td class="c">403</td><td>Not an inspector</td></tr><tr><td class="c">404</td><td>No thread waiting</td></tr></table></div></details>
+
+<div class="tag">Schemas</div>
+<p style="font-size:13px">HealthReply · ReadingSubmission · ReadingReply · PagedReadings · AccountRequest · AccountReply · LoginRequest · TokenReply · ScreeningRequest · ScreeningReply · HTTPValidationError</p>
+</div></body></html>
